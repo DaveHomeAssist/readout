@@ -1,3 +1,7 @@
+/Users/daverobertson/Code/readout/AGENTS.md
+/Users/daverobertson/Code/AGENTS.md
+/Users/daverobertson/AGENTS.md
+
 # Project Instructions
 
 ## Workspace contract

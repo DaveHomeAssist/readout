@@ -15,9 +15,12 @@ $ErrorActionPreference = "Stop"
 
 $results = New-Object System.Collections.Generic.List[object]
 $process = $null
-$stdoutLog = Join-Path $env:TEMP "readout-control-browser-smoke-$PID.stdout.log"
-$stderrLog = Join-Path $env:TEMP "readout-control-browser-smoke-$PID.stderr.log"
-$userDataDir = Join-Path $env:TEMP "readout-control-browser-profile-$PID"
+$tempRoot = $env:TEMP
+if (-not $tempRoot) { $tempRoot = [System.IO.Path]::GetTempPath() }
+$stdoutLog = Join-Path $tempRoot "readout-control-browser-smoke-$PID.stdout.log"
+$stderrLog = Join-Path $tempRoot "readout-control-browser-smoke-$PID.stderr.log"
+$userDataDir = Join-Path $tempRoot "readout-control-browser-profile-$PID"
+$script:domDumpAttempt = 0
 
 function Add-Result {
     param(
@@ -74,7 +77,10 @@ function Resolve-Browser {
         "$localAppData\Google\Chrome\Application\chrome.exe",
         "$programFiles\Microsoft\Edge\Application\msedge.exe",
         "$programFilesX86\Microsoft\Edge\Application\msedge.exe",
-        "$localAppData\Microsoft\Edge\Application\msedge.exe"
+        "$localAppData\Microsoft\Edge\Application\msedge.exe",
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+        "/Applications/Chromium.app/Contents/MacOS/Chromium"
     )
 
     foreach ($candidate in $candidates) {
